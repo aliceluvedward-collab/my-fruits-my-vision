@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY FRUITS MY VISION — The Architecture of My Future</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Lenis -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
+
+<style>
+:root {
+  --bg: #070b19;
+  --red: #e10600;
+  --yellow: #fcd700;
+  --white: #f8fafc;
+  --muted: #a6b0c5;
+  --glass: rgba(255,255,255,0.045);
+  --glass-border: rgba(255,255,255,0.13);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: auto; overflow-x: clip; }
+
+body {
+  background:
+    radial-gradient(ellipse at 10% 5%, rgba(225,6,0,.15), transparent 35%),
+    radial-gradient(ellipse at 90% 25%, rgba(252,215,0,.09), transparent 35%),
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
+    var(--bg);
+  background-size: auto, auto, 45px 45px, 45px 45px;
+  background-attachment: fixed;
+  color: var(--white);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: clip;
+  min-width: 0;
+}
+
+.font-racing { font-family: 'Chakra Petch', sans-serif; }
+
+img, svg { max-width: 100%; }
+
+/* PROGRESS BAR */
+.progress-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: #172033;
+  z-index: 9999;
+}
+
+#scroll-progress {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--red), var(--yellow), var(--red));
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 100px 22px 65px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: clip;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 50px;
+  padding: 10px 18px;
+  margin-bottom: 30px;
+  color: var(--yellow);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.pulse {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  background: var(--red);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--red);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .3; transform: scale(.7); }
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 8vw, 6.8rem);
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.hero h1 .accent { color: var(--red); }
+
+.hero h2 {
+  color: var(--yellow);
+  font-size: clamp(1rem, 3vw, 2rem);
+  margin-top: 18px;
+  letter-spacing: 2px;
+}
+
+.hero-description {
+  color: #cbd5e1;
+  max-width: 680px;
+  line-height: 1.9;
+  margin: 25px auto;
+  font-size: clamp(.9rem, 2vw, 1.05rem);
+}
+
+.hero-car {
+  width: min(100%, 850px);
+  margin: 20px auto;
+}
+
+.hero-car svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 15px 30px rgba(225,6,0,.35));
+  animation: carFloat 4s ease-in-out infinite;
+}
+
+@keyframes carFloat {
+  50% { transform: translateY(-10px); }
+}
+
+.scroll-hint {
+  margin-top: 20px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(8px); }
+}
+
+/* MAIN CONTENT */
+main {
+  width: min(1120px, calc(100% - 40px));
+  margin: auto;
+  padding: 50px 0 100px;
+  position: relative;
+}
+
+/* TIMELINE */
+.timeline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, var(--red), var(--yellow), var(--red));
+  opacity: .35;
+  pointer-events: none;
+}
+
+/* SECTIONS */
+.sector {
+  position: relative;
+  margin-bottom: 115px;
+  z-index: 1;
+}
+
+.sector-heading {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 38px;
+  padding: 10px 18px;
+  text-align: center;
+  background: var(--bg);
+  border-radius: 14px;
+}
+
+.sector-label {
+  display: inline-block;
+  padding: 8px 17px;
+  background: var(--red);
+  color: white;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  font-family: 'Chakra Petch', sans-serif;
+}
+
+.sector-heading h2 {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  line-height: 1.2;
+}
+
+.sector-heading h2 span { color: var(--yellow); }
+
+/* GLASSMORPHISM CARDS */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 22px;
+}
+
+@media (max-width: 768px) {
+  .card-grid { grid-template-columns: 1fr; }
+}
+
+.race-card {
+  position: relative;
+  top: 0;
+  min-width: 0;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255,255,255,.095), rgba(255,255,255,.025));
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255,255,255,.14);
+  border-top: 1px solid rgba(255,255,255,.22);
+  border-left: 3px solid var(--red);
+  box-shadow: 0 8px 32px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.08);
+  /* hover pakai "top" supaya tidak bentrok dengan animasi GSAP */
+  transition: top .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+
+.race-card:hover {
+  top: -7px;
+  border-color: rgba(252,215,0,.55);
+  border-left-color: var(--yellow);
+  box-shadow: 0 20px 45px rgba(0,0,0,.35), 0 0 25px rgba(252,215,0,.08), inset 0 1px 0 rgba(255,255,255,.15);
+}
+
+.race-card h3 {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  color: var(--yellow);
+  margin-bottom: 22px;
+  line-height: 1.4;
+}
+
+.race-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.race-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: #e2e8f0;
+  font-size: clamp(.85rem, 1.8vw, .96rem);
+  line-height: 1.85;
+}
+
+.arrow {
+  color: var(--red);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* FULL WIDTH CARD */
+.full-card { grid-column: 1 / -1; }
+
+/* FINAL LAP */
+.final-card {
+  border-left-color: var(--yellow);
+  background: linear-gradient(135deg, rgba(252,215,0,.09), rgba(255,255,255,.025));
+}
+
+.final-card li {
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+/* CO-DRIVER */
+.driver-card {
+  max-width: 780px;
+  margin: auto;
+  border-left-color: var(--yellow);
+}
+
+.driver-card li { font-size: clamp(.9rem, 2vw, 1rem); }
+
+/* ULTIMATE VISION */
+.vision {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-top: 100px;
+  padding: clamp(28px, 6vw, 65px);
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, rgba(225,6,0,.10), rgba(255,255,255,.045), rgba(252,215,0,.07)),
+    var(--bg);
+  border: 1px solid rgba(255,255,255,.17);
+  box-shadow: 0 20px 60px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+.vision-label {
+  color: var(--yellow);
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.vision h2 {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: white;
+  line-height: 1.2;
+  margin-bottom: 25px;
+}
+
+.vision blockquote {
+  max-width: 800px;
+  margin: auto;
+  color: #d5deed;
+  line-height: 2;
+  font-size: clamp(.9rem, 2vw, 1.05rem);
+}
+
+.vision .quote-mark {
+  color: var(--red);
+  font-size: 50px;
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 55px 20px 70px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.footer-main {
+  color: var(--yellow);
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: clamp(1.3rem, 4vw, 2.4rem);
+  letter-spacing: 3px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.footer-sub {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.footer-stripe {
+  width: 100px;
+  height: 5px;
+  margin: 25px auto;
+  background: repeating-linear-gradient(-45deg, var(--red) 0 10px, var(--yellow) 10px 20px);
+}
+
+/* WORD REVEAL */
+.word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: .08em;
+}
+
+.word-inner { display: inline-block; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- TELEMETRY PROGRESS BAR -->
+<div class="progress-container">
+  <div id="scroll-progress"></div>
+</div>
+
+<!-- HERO SECTION -->
+<header class="hero">
+  <div class="hero-tag font-racing">
+    <span class="pulse"></span>
+    POLE POSITION • FUTURE ROADMAP
+  </div>
+
+  <h1 class="font-racing reveal-title">MY FRUITS <span class="accent">MY VISION</span></h1>
+  <h2 class="font-racing reveal-title">The Architecture of My Future</h2>
+
+  <p class="hero-description">
+    Peta jalan masa depan saya sebagai <strong>pendidik, akademisi, ilmuwan, dan entrepreneur</strong>.
+  </p>
+
+  <!-- RACING CAR SVG -->
+  <div class="hero-car" id="hero-car">
+    <div id="car-intro">
+      <svg viewBox="0 0 900 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi mobil balap">
+        <!-- Speed Lines -->
+        <line x1="20" y1="70" x2="120" y2="70" stroke="#FCD700" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+        <line x1="45" y1="110" x2="135" y2="110" stroke="#E10600" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+        <line x1="10" y1="155" x2="165" y2="155" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+
+        <!-- Shadow -->
+        <ellipse cx="470" cy="209" rx="360" ry="12" fill="rgba(0,0,0,0.75)"/>
+
+        <!-- Rear Wing -->
+        <path d="M140 75 L205 75 L225 160 L170 160 Z" fill="#0B132B" stroke="#E10600" stroke-width="3"/>
+        <rect x="135" y="68" width="75" height="12" rx="3" fill="#E10600"/>
+        <rect x="142" y="84" width="60" height="7" rx="2" fill="#FCD700"/>
+
+        <!-- Chassis -->
+        <path d="M190 148 L290 128 L390 116 L420 76 Q432 68 452 74 L470 116 L575 122 L700 143 L815 174 Q826 183 812 188 L240 190 L190 174 Z"
+              fill="#E10600" stroke="#FF4D47" stroke-width="2"/>
+
+        <!-- Sidepod -->
+        <path d="M335 142 L520 142 L565 186 L320 186 Z" fill="#0B132B"/>
+        <path d="M345 154 L525 154 L535 163 L340 163 Z" fill="#FCD700"/>
+
+        <!-- Nose Stripe -->
+        <path d="M575 134 L698 152 L790 176" stroke="#FCD700" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- Helmet -->
+        <circle cx="500" cy="108" r="17" fill="#FCD700"/>
+        <path d="M500 101 L516 103 L514 112 L500 111 Z" fill="#070B19"/>
+
+        <!-- Halo -->
+        <path d="M466 118 Q480 84 520 90 Q545 96 565 124" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
+
+        <!-- Floor -->
+        <rect x="285" y="187" width="360" height="9" rx="3" fill="#172033" stroke="#FCD700" stroke-width="1"/>
+
+        <!-- Front Wing -->
+        <path d="M735 190 L845 190 L852 200 L740 200 Z" fill="#E10600"/>
+        <rect x="838" y="172" width="12" height="28" rx="2" fill="#FCD700"/>
+
+        <!-- Rear Wheel -->
+        <circle cx="250" cy="161" r="47" fill="#05070F" stroke="#334155" stroke-width="5"/>
+        <circle cx="250" cy="161" r="25" fill="#1E293B" stroke="#FCD700" stroke-width="3"/>
+        <path d="M250 138 V184 M227 161 H273 M234 145 L266 177 M266 145 L234 177" stroke="#94A3B8" stroke-width="3"/>
+        <circle cx="250" cy="161" r="7" fill="#E10600"/>
+
+        <!-- Front Wheel -->
+        <circle cx="690" cy="164" r="44" fill="#05070F" stroke="#334155" stroke-width="5"/>
+        <circle cx="690" cy="164" r="23" fill="#1E293B" stroke="#FCD700" stroke-width="3"/>
+        <path d="M690 143 V185 M669 164 H711 M675 149 L705 179 M705 149 L675 179" stroke="#94A3B8" stroke-width="3"/>
+        <circle cx="690" cy="164" r="7" fill="#E10600"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="scroll-hint font-racing">SCROLL DOWN TO START ENGINE ↓</div>
+</header>
+
+<main>
+  <div class="timeline"></div>
+
+  <!-- SECTOR 01 -->
+  <section class="sector">
+    <div class="sector-heading reveal">
+      <div class="sector-label">SECTOR 01</div>
+      <h2><span>2030</span> THE FOUNDATION ERA</h2>
+    </div>
+    <div class="card-grid">
+      <article class="race-card reveal">
+        <h3>🎓 Akademik &amp; Riset Awal</h3>
+        <ul>
+          <li><span class="arrow">▸</span><span>Menyelesaikan S1 Pendidikan Bahasa Inggris di UIN Ar-Raniry dalam target 3 tahun.</span></li>
+          <li><span class="arrow">▸</span><span>Membangun fondasi akademik, penelitian, dan kemampuan bahasa.</span></li>
+          <li><span class="arrow">▸</span><span>Memulai perjalanan menjadi penulis karya ilmiah.</span></li>
+        </ul>
+      </article>
+      <article class="race-card reveal">
+        <h3>🚀 Bisnis, AI &amp; Personal Milestone</h3>
+        <ul>
+          <li><span class="arrow">▸</span><span>Mengembangkan kemampuan entrepreneurship dan investasi.</span></li>
+          <li><span class="arrow">▸</span><span>Mulai membangun perusahaan teknologi dan AI.</span></li>
+          <li><span class="arrow">▸</span><span>Menonton konser CORTIS, bertemu mereka, dan membeli semua merchandise.</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTOR 02 -->
+  <section class="sector">
+    <div class="sector-heading reveal">
+      <div class="sector-label">SECTOR 02</div>
+      <h2><span>2035</span> THE GLOBAL ACADEMIC ERA</h2>
+    </div>
+    <div class="card-grid">
+      <article class="race-card reveal">
+        <h3>🌍 Target Pendidikan S2 (Masing-masing 2 Tahun)</h3>
+        <ul>
+          <li><span class="arrow">▸</span><span>English Literature – University of Melbourne</span></li>
+          <li><span class="arrow">▸</span><span>Economics – University of Mannheim Germany</span></li>
+          <li><span class="arrow">▸</span><span>Science and History – Harvard University</span></li>
+          <li><span class="arrow">▸</span><span>International Relations – University of Oxford</span></li>
+        </ul>
+      </article>
+      <article class="race-card reveal">
+        <h3>⚡ Target Pencapaian Global &amp; Keluarga</h3>
+        <ul>
+          <li><span class="arrow">▸</span><span>Membangun perusahaan AI dan teknologi berskala internasional.</span></li>
+          <li><span class="arrow">▸</span><span>Berinvestasi di Tesla dan Ferrari.</span></li>
+          <li><span class="arrow">▸</span><span>Mengembangkan teknologi pengolahan sumber daya alam Aceh.</span></li>
+          <li><span class="arrow">▸</span><span>Mendirikan laboratorium penelitian pribadi.</span></li>
+          <li><span class="arrow">▸</span><span>Mempelajari Nuclear Engineering.</span></li>
+          <li><span class="arrow">▸</span><span>Membawa keluarga besar menunaikan ibadah haji dan umrah.</span></li>
+          <li><span class="arrow">▸</span><span>Mengajak keluarga berkeliling dunia.</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTOR 03 -->
+  <section class="sector">
+    <div class="sector-heading reveal">
+      <div class="sector-label">SECTOR 03</div>
+      <h2><span>2040</span> THE INTELLECTUAL POWER ERA</h2>
+    </div>
+    <div class="card-grid">
+      <article class="race-card reveal">
+        <h3>🏛️ Target Pendidikan S3</h3>
+        <ul>
+          <li><span class="arrow">▸</span><span>International Relations – Chinese University</span></li>
+          <li><span class="arrow">▸</span><span>English Literature – MIT</span></li>
+        </ul>
+      </article>
+      <article class="race-card reveal">
+        <h3>🏎️ Target Pencapaian &amp; Formula 1</h3>
+        <ul>
+          <li><span class="arrow">▸</span><span>Menjadi profesor dan dosen terbang internasional.</span></li>
+          <li><span class="arrow">▸</span><span>Mengajar dan melakukan penelitian di berbagai negara.</span></li>
+          <li><span class="arrow">▸</span><span>Mengembangkan perusahaan sebagai CEO.</span></li>
+          <li><span class="arrow">▸</span><span>Menjadi investor dan sponsor dalam dunia Formula 1.</span></li>
+          <li><span class="arrow">▸</span><span>Mengembangkan laboratorium dan inovasi teknologi.</span></li>
+          <li><span class="arrow">▸</span><span>Berkontribusi dalam pengembangan pendidikan dan ekonomi Aceh.</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- FINAL LAP -->
+  <section class="sector">
+    <div class="sector-heading reveal">
+      <div class="sector-label">FINAL LAP</div>
+      <h2><span>2045</span> THE LEGACY ERA</h2>
+    </div>
+    <div class="card-grid">
+      <article class="race-card full-card final-card reveal">
+        <h3>🏆 Puncak Warisan Ilmu, Teknologi &amp; Ekonomi Global</h3>
+        <ul>
+          <li><span class="arrow">▸</span><span>Menjadi profesor dan akademisi internasional.</span></li>
+          <li><span class="arrow">▸</span><span>Menjadi CEO perusahaan teknologi dan AI.</span></li>
+          <li><span class="arrow">▸</span><span>Menjadi ilmuwan dan peneliti multidisipliner.</span></li>
+          <li><span class="arrow">▸</span><span>Membangun pusat penelitian dan laboratorium besar.</span></li>
+          <li><span class="arrow">▸</span><span>Mengembangkan industri pengolahan sumber daya alam Aceh.</span></li>
+          <li><span class="arrow">▸</span><span>Berkontribusi dalam kebijakan ekonomi, pendidikan, dan hubungan internasional.</span></li>
+          <li><span class="arrow">▸</span><span>Memajukan Aceh melalui ilmu pengetahuan dan teknologi.</span></li>
+          <li><span class="arrow">▸</span><span>Menjadi triliuner dan investor global.</span></li>
+          <li><span class="arrow">▸</span><span>Menjadi sponsor dalam dunia Formula 1.</span></li>
+          <li><span class="arrow">▸</span><span>Meninggalkan warisan ilmu pengetahuan bagi generasi mendatang.</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- CO-DRIVER -->
+  <section class="sector">
+    <div class="sector-heading reveal">
+      <div class="sector-label">CO-DRIVER</div>
+      <h2>MY DREAM <span>PARTNER</span></h2>
+    </div>
+    <article class="race-card driver-card reveal">
+      <ul>
+        <li><span>✨</span><span>Muslim dan taat beragama.</span></li>
+        <li><span>📅</span><span>Kelahiran 2004.</span></li>
+        <li><span>📏</span><span>Tinggi sekitar 180–190 cm.</span></li>
+        <li><span>🌏</span><span>Blasteran Thai-Chinese atau Canadian-Korean.</span></li>
+        <li><span>🎓</span><span>Pendidikan tinggi, idealnya dari universitas ternama.</span></li>
+        <li><span>💼</span><span>Sukses secara finansial dan profesional.</span></li>
+        <li><span>❤️</span><span>Memiliki lima love languages.</span></li>
+        <li><span>😎</span><span>Cool di hadapan orang lain, tetapi penyayang kepada aku.</span></li>
+        <li><span>🏡</span><span>Menyayangi anak dan keluarga, serta memiliki prinsip hidup dan tanggung jawab.</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ULTIMATE VISION -->
+  <section class="vision reveal">
+    <div class="vision-label font-racing">MY ULTIMATE VISION</div>
+    <h2>Beyond Knowledge, Beyond Borders.</h2>
+    <div class="quote-mark">“</div>
+    <blockquote>
+      I aspire to become a professor, scientist, entrepreneur, and global changemaker. I want to build companies, advance technology, explore knowledge across disciplines, and contribute to humanity. Above all, I want to bring progress to Aceh, empower future generations, make my family proud, and leave a legacy that continues long after me.
+    </blockquote>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-main">
+    FROM BIREUEN TO THE WORLD.<br>
+    AND BACK TO BUILD ACEH.
+  </div>
+  <div class="footer-stripe"></div>
+  <div class="footer-sub font-racing">MY FRUITS MY VISION • CIRCUIT COMPLETE</div>
+</footer>
+
+<!-- LIBRARY: GSAP, ScrollTrigger, Lenis -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+
+<script>
+(function () {
+  // 1. Progress bar
+  const bar = document.getElementById('scroll-progress');
+  function updateBar() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', updateBar, { passive: true });
+  window.addEventListener('resize', updateBar);
+  updateBar();
+
+  // Kalau library gagal dimuat, halaman tetap tampil tanpa animasi
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !window.gsap || !window.ScrollTrigger) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // 2. Lenis smooth scroll
+  if (window.Lenis) {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // 3. Mobil: masuk dari kiri, lalu parallax saat scroll
+  gsap.from('#car-intro', { x: -200, opacity: 0, duration: 1.2, ease: 'power4.out' });
+  gsap.to('#hero-car', {
+    x: 160,
+    ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }
+  });
+
+  // 4. Judul muncul kata per kata
+  document.querySelectorAll('.reveal-title').forEach((title) => {
+    const nodes = Array.from(title.childNodes);
+    title.textContent = '';
+
+    nodes.forEach((node) => {
+      const isAccent = node.nodeType === Node.ELEMENT_NODE;
+      node.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          title.appendChild(document.createTextNode(' '));
+          return;
+        }
+        const wrap = document.createElement('span');
+        wrap.className = 'word-wrap';
+        const inner = document.createElement('span');
+        inner.className = isAccent ? 'word-inner accent' : 'word-inner';
+        inner.textContent = part;
+        wrap.appendChild(inner);
+        title.appendChild(wrap);
+      });
+    });
+
+    gsap.fromTo(title.querySelectorAll('.word-inner'),
+      { yPercent: 115, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 0.75, stagger: 0.08, ease: 'power3.out' }
+    );
+  });
+
+  // 5. Kartu dan section muncul saat discroll
+  gsap.utils.toArray('.reveal').forEach((el) => {
+    gsap.fromTo(el,
+      { y: 45, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.85,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' }
+      }
+    );
+  });
+})();
+</script>
+</body>
+</html>
